@@ -2,31 +2,23 @@ import {
   GetObjectCommand,
   PutObjectCommand,
   PutObjectCommandInput,
-  S3,
+  S3Client,
 } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { Inject, Injectable, OnModuleDestroy } from '@nestjs/common';
 import storageConfig from './storage.config';
 import type { ConfigType } from '@nestjs/config';
+import { S3_CLIENT } from './storage.const';
 
 @Injectable()
 export class StorageService implements OnModuleDestroy {
-  private readonly s3: S3;
-
   constructor(
+    @Inject(S3_CLIENT)
+    private readonly s3: S3Client,
+
     @Inject(storageConfig.KEY)
     private readonly config: ConfigType<typeof storageConfig>,
-  ) {
-    this.s3 = new S3({
-      region: this.config.region,
-      endpoint: this.config.endpoint,
-      forcePathStyle: this.config.forcePathStyle,
-      credentials: {
-        accessKeyId: this.config.accessKeyId,
-        secretAccessKey: this.config.secretAccessKey,
-      },
-    });
-  }
+  ) {}
 
   async upload(buffer: Buffer<ArrayBufferLike>, key: string) {
     const params: PutObjectCommandInput = {
