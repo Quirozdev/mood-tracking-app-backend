@@ -48,6 +48,10 @@ services:
     image: floci/floci:latest
     ports:
       - '4566:4566'
+    networks:
+      default:
+        aliases:
+          - localhost.floci.io
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - ./data:/app/data
