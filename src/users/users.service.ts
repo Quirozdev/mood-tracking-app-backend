@@ -13,6 +13,7 @@ import { UpdateUserDto } from './dto/update-user-dto';
 import { isUniqueViolation } from '../common/database/is-unique-violation';
 import { AuthenticatedUser } from '../auth/types/authenticated-user.type';
 import { StorageService } from '../storage/storage.service';
+import { UserResponseDto } from './dto/user-reponse.dto';
 
 @Injectable()
 export class UsersService {
@@ -22,7 +23,7 @@ export class UsersService {
     private readonly storageService: StorageService,
   ) {}
 
-  async findUserById(id: string): Promise<User | null> {
+  async findUserById(id: string): Promise<User> {
     const user = await this.usersRepository.findOne({
       where: {
         id,
@@ -33,8 +34,17 @@ export class UsersService {
       throw new NotFoundException('User not found');
     }
 
-    const avatarUrl = user?.avatarUrl
-      ? await this.storageService.getPresignedDownloadUrl(user?.avatarUrl)
+    return user;
+  }
+
+  async findUserByIdWithAvatar(id: string): Promise<UserResponseDto> {
+    const user = await this.findUserById(id);
+    return this.mapUserWithAvatar(user);
+  }
+
+  async mapUserWithAvatar(user: User): Promise<UserResponseDto> {
+    const avatarUrl = user?.avatarKey
+      ? await this.storageService.getPresignedDownloadUrl(user?.avatarKey)
       : null;
 
     return { ...user, avatarUrl };
@@ -109,7 +119,10 @@ export class UsersService {
       `users/${id}/avatar`,
     );
 
-    user.avatarUrl = key;
-    return await this.usersRepository.save(user);
+    user.avatarKey = key;
+
+    const savedUser = await this.usersRepository.save(user);
+
+    return this.mapUserWithAvatar(savedUser);
   }
 }
