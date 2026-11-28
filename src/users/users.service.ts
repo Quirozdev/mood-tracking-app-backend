@@ -12,7 +12,7 @@ import { PasswordService } from '../password/password.service';
 import { UpdateUserDto } from './dto/update-user-dto';
 import { isUniqueViolation } from '../common/database/is-unique-violation';
 import { AuthenticatedUser } from '../auth/types/authenticated-user.type';
-import { StorageService } from '../storage/storage.service';
+import { StorageService } from '../infrastructure/storage/storage.service';
 import { UserResponseDto } from './dto/user-reponse.dto';
 
 @Injectable()
@@ -111,11 +111,8 @@ export class UsersService {
       throw new ForbiddenException('You cannot update another user');
     }
 
-    const bucketS3 = 'test';
-
     const key = await this.storageService.upload(
       file.buffer,
-      bucketS3,
       `users/${id}/avatar`,
     );
 
