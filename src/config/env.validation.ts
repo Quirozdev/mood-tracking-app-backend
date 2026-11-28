@@ -1,5 +1,9 @@
 import Joi from 'joi';
 
+const jwtExpiresInSchema = Joi.string().pattern(
+  /^[1-9]\d*(?:ms|s|m|h|d|w|y)$/i,
+);
+
 export const envValidationSchema = Joi.object({
   // Application
   NODE_ENV: Joi.string()
@@ -24,7 +28,8 @@ export const envValidationSchema = Joi.object({
     .invalid(Joi.ref('JWT_ACCESS_TOKEN_SECRET'))
     .required(),
 
-  JWT_EXPIRES_IN: Joi.string().default('60s'),
+  JWT_ACCESS_TOKEN_EXPIRES_IN: jwtExpiresInSchema.default('30m'),
+  JWT_REFRESH_TOKEN_EXPIRES_IN: jwtExpiresInSchema.default('30d'),
 
   // Database
   DB_HOST: Joi.string().required(),
