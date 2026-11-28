@@ -35,7 +35,7 @@ export class UserResponseDto {
     example: 'https://test.com/image.jpeg',
     nullable: true,
   })
-  avatarUrl!: string | null;
+  avatarUrl?: string | null;
 
   @Expose()
   @ApiProperty({

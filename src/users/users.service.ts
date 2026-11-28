@@ -12,21 +12,42 @@ import { PasswordService } from '../password/password.service';
 import { UpdateUserDto } from './dto/update-user-dto';
 import { isUniqueViolation } from '../common/database/is-unique-violation';
 import { AuthenticatedUser } from '../auth/types/authenticated-user.type';
+import { StorageService } from '../infrastructure/storage/storage.service';
+import { UserResponseDto } from './dto/user-reponse.dto';
 
 @Injectable()
 export class UsersService {
   constructor(
     @InjectRepository(User) private readonly usersRepository: Repository<User>,
     private readonly passwordManager: PasswordService,
+    private readonly storageService: StorageService,
   ) {}
 
-  async findUserById(id: string): Promise<User | null> {
+  async findUserById(id: string): Promise<User> {
     const user = await this.usersRepository.findOne({
       where: {
         id,
       },
     });
+
+    if (!user) {
+      throw new NotFoundException('User not found');
+    }
+
     return user;
+  }
+
+  async findUserByIdWithAvatar(id: string): Promise<UserResponseDto> {
+    const user = await this.findUserById(id);
+    return this.mapUserWithAvatar(user);
+  }
+
+  async mapUserWithAvatar(user: User): Promise<UserResponseDto> {
+    const avatarUrl = user?.avatarKey
+      ? await this.storageService.getPresignedDownloadUrl(user?.avatarKey)
+      : null;
+
+    return { ...user, avatarUrl };
   }
 
   async findUserByEmail(email: string): Promise<User | null> {
@@ -79,7 +100,7 @@ export class UsersService {
 
   async updateAvatar(
     id: string,
-    fileUrl: string,
+    file: Express.Multer.File,
     currentUser: AuthenticatedUser,
   ) {
     const user = await this.findUserById(id);
@@ -89,7 +110,16 @@ export class UsersService {
     if (currentUser.sub !== id) {
       throw new ForbiddenException('You cannot update another user');
     }
-    user.avatarUrl = fileUrl;
-    return await this.usersRepository.save(user);
+
+    const key = await this.storageService.upload(
+      file.buffer,
+      `users/${id}/avatar`,
+    );
+
+    user.avatarKey = key;
+
+    const savedUser = await this.usersRepository.save(user);
+
+    return this.mapUserWithAvatar(savedUser);
   }
 }

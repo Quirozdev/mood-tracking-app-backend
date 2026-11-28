@@ -66,6 +66,6 @@ export class AuthService {
   }
 
   async getMe(userId: string) {
-    return await this.usersService.findUserById(userId);
+    return await this.usersService.findUserByIdWithAvatar(userId);
   }
 }
