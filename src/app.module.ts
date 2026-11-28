@@ -10,7 +10,7 @@ import { AuthModule } from './auth/auth.module';
 import { ConfigurationModule } from './config/configuration.module';
 import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { MoodModule } from './mood/mood.module';
-import { LoggerMiddleware } from './core/middlewares/logger.middleware';
+import { LoggerMiddleware } from './common/middlewares/logger.middleware';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 
 @Module({
