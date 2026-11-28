@@ -1,7 +1,7 @@
 import { join } from 'path';
 import { DataSourceOptions } from 'typeorm';
 
-export const databaseOptions: DataSourceOptions = {
+export const createDatabaseOptions = (): DataSourceOptions => ({
   type: 'postgres',
   host: process.env.DB_HOST,
   port: Number(process.env.DB_PORT),
@@ -16,4 +16,4 @@ export const databaseOptions: DataSourceOptions = {
   ],
 
   synchronize: false,
-};
+});
