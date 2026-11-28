@@ -9,6 +9,7 @@ import { envValidationSchema } from './env.validation';
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
+      envFilePath: process.env.NODE_ENV === 'test' ? '.env.test' : '.env',
       validationSchema: envValidationSchema,
       validationOptions: {
         allowUnknown: true,

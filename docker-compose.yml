@@ -2,8 +2,6 @@ services:
   db:
     image: postgres:18
     restart: always
-    env_file:
-      - .env
     environment:
       POSTGRES_USER: ${DB_USER}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
@@ -14,23 +12,24 @@ services:
       timeout: 5s
       retries: 5
     volumes:
-      - postgres_development_data:/var/lib/postgresql
+      - postgres_data:/var/lib/postgresql
     ports:
-      - '5432:5432'
+      - '${DB_PORT:-5432}:5432'
 
   floci:
     image: floci/floci:latest
     ports:
-      - '4566:4566'
+      - '127.0.0.1:${FLOCI_HOST_PORT:-4566}:4566'
     networks:
       default:
         aliases:
           - localhost.floci.io
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-      - ./data:/app/data
+      - floci_data:/app/data
     environment:
-      FLOCI_STORAGE_MODE: hybrid
+      FLOCI_STORAGE_MODE: ${FLOCI_STORAGE_MODE:-hybrid}
+      FLOCI_BASE_URL: ${FLOCI_BASE_URL:-http://localhost:4566}
 
 volumes:
-  postgres_development_data:
+  postgres_data:
+  floci_data:
