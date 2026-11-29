@@ -168,6 +168,14 @@ export class MoodService {
       },
     );
 
+    if (totalCount == 0) {
+      return {
+        value: null,
+        average: null,
+        days: 0,
+      };
+    }
+
     const average = Math.round(total / totalCount);
 
     return {
@@ -194,6 +202,14 @@ export class MoodService {
         total: 0,
       },
     );
+
+    if (totalCount == 0) {
+      return {
+        value: null,
+        average: null,
+        days: 0,
+      };
+    }
 
     const average = Math.round(total / totalCount);
 
