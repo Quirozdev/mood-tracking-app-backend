@@ -37,7 +37,11 @@ export class AuthService {
     return { accessToken, refreshToken };
   }
 
-  async refreshTokens(refreshToken: string) {
+  async refreshTokens(refreshToken: string | undefined) {
+    if (refreshToken === undefined) {
+      throw new UnauthorizedException('No token was provided');
+    }
+
     const payload = await this.tokensService.verifyRefreshToken<{
       sub: string;
     }>(refreshToken);

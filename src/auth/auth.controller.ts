@@ -4,6 +4,7 @@ import {
   Get,
   HttpCode,
   HttpStatus,
+  Inject,
   Post,
   Res,
   SerializeOptions,
@@ -11,7 +12,6 @@ import {
 import { AuthService } from './auth.service';
 import { SignInDto } from './dto/sign-in.dto';
 import {
-  ApiCreatedResponse,
   ApiNoContentResponse,
   ApiOkResponse,
   ApiOperation,
@@ -23,19 +23,27 @@ import { UserResponseDto } from '../users/dto/user-reponse.dto';
 import { Auth } from './decorators/auth.decorator';
 import { CurrentUser } from './decorators/current-user.decorator';
 import type { AuthenticatedUser } from './types/authenticated-user.type';
-import { TokensResponseDto } from './dto/tokens-response.dto';
 import { Throttle } from '@nestjs/throttler';
+import authConfig from './auth.config';
+import type { ConfigType } from '@nestjs/config';
+import { AccessTokenResponseDto } from './dto/access-token-response.dto';
 
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly authService: AuthService) {}
+  constructor(
+    @Inject(authConfig.KEY)
+    private readonly config: ConfigType<typeof authConfig>,
 
+    private readonly authService: AuthService,
+  ) {}
+
+  @HttpCode(HttpStatus.OK)
   @Throttle({ default: { limit: 15, ttl: 180000 } })
-  @Post('login')
+  @Post('/login')
   @ApiOperation({ summary: 'Sign In' })
-  @ApiCreatedResponse({
+  @ApiOkResponse({
     description: 'Logged in successfully',
-    type: TokensResponseDto,
+    type: AccessTokenResponseDto,
   })
   @ApiUnauthorizedResponse()
   async signIn(
@@ -46,33 +54,35 @@ export class AuthController {
       signInDto.email,
       signInDto.password,
     );
-    response.cookie('refreshToken', refreshToken, {
-      httpOnly: true,
-      sameSite: 'none',
-      secure: true,
-    });
-    return { accessToken, refreshToken };
+
+    this.setRefreshTokenCookie(response, refreshToken);
+
+    return { accessToken };
   }
 
+  @HttpCode(HttpStatus.OK)
   @Post('/refresh-tokens')
   @ApiOperation({ summary: 'Refresh access and refresh tokens' })
-  @ApiOkResponse({ type: TokensResponseDto })
+  @ApiOkResponse({ type: AccessTokenResponseDto })
   @ApiUnauthorizedResponse()
-  refreshTokens(@Cookies('refreshToken') refreshToken: string) {
-    return this.authService.refreshTokens(refreshToken);
+  async refreshTokens(
+    @Cookies('refreshToken') refreshToken: string | undefined,
+    @Res({ passthrough: true }) response: Response,
+  ) {
+    const tokens = await this.authService.refreshTokens(refreshToken);
+
+    this.setRefreshTokenCookie(response, tokens.refreshToken);
+
+    return { accessToken: tokens.accessToken };
   }
 
   @Auth()
-  @Post('logout')
+  @Post('/logout')
   @ApiOperation({ summary: 'Log out' })
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiNoContentResponse()
   logOut(@Res({ passthrough: true }) response: Response) {
-    response.clearCookie('refreshToken', {
-      httpOnly: true,
-      sameSite: 'none',
-      secure: true,
-    });
+    this.clearRefreshTokenCookie(response);
   }
 
   @Auth()
@@ -82,5 +92,17 @@ export class AuthController {
   @SerializeOptions({ type: UserResponseDto })
   profile(@CurrentUser() user: AuthenticatedUser) {
     return this.authService.getMe(user.sub);
+  }
+
+  private setRefreshTokenCookie(response: Response, refreshToken: string) {
+    const cookieConfig = this.config.refreshTokenCookie;
+
+    response.cookie(cookieConfig.name, refreshToken, cookieConfig.options);
+  }
+
+  private clearRefreshTokenCookie(response: Response) {
+    const cookieConfig = this.config.refreshTokenCookie;
+
+    response.clearCookie(cookieConfig.name, cookieConfig.options);
   }
 }
