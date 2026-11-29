@@ -1,6 +1,5 @@
 import {
   ConflictException,
-  ForbiddenException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -11,7 +10,6 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { PasswordService } from '../password/password.service';
 import { UpdateUserDto } from './dto/update-user-dto';
 import { isUniqueViolation } from '../common/database/is-unique-violation';
-import { AuthenticatedUser } from '../auth/types/authenticated-user.type';
 import { StorageService } from '../infrastructure/storage/storage.service';
 import { UserResponseDto } from './dto/user-reponse.dto';
 
@@ -82,38 +80,18 @@ export class UsersService {
     }
   }
 
-  async update(
-    id: string,
-    updateUserDto: UpdateUserDto,
-    currentUser: AuthenticatedUser,
-  ) {
-    const user = await this.findUserById(id);
-    if (!user) {
-      throw new NotFoundException('User not found');
-    }
-    if (currentUser.sub !== id) {
-      throw new ForbiddenException('You cannot update another user');
-    }
+  async update(userId: string, updateUserDto: UpdateUserDto) {
+    const user = await this.findUserById(userId);
     const mergedUser = this.usersRepository.merge(user, updateUserDto);
     return await this.usersRepository.save(mergedUser);
   }
 
-  async updateAvatar(
-    id: string,
-    file: Express.Multer.File,
-    currentUser: AuthenticatedUser,
-  ) {
-    const user = await this.findUserById(id);
-    if (!user) {
-      throw new NotFoundException('User not found');
-    }
-    if (currentUser.sub !== id) {
-      throw new ForbiddenException('You cannot update another user');
-    }
+  async updateAvatar(userId: string, file: Express.Multer.File) {
+    const user = await this.findUserById(userId);
 
     const key = await this.storageService.upload(
       file.buffer,
-      `users/${id}/avatar`,
+      `users/${userId}/avatar`,
     );
 
     user.avatarKey = key;

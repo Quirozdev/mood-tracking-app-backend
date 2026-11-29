@@ -3,8 +3,8 @@ import {
   Controller,
   FileTypeValidator,
   MaxFileSizeValidator,
-  Param,
   ParseFilePipe,
+  Patch,
   Post,
   Put,
   SerializeOptions,
@@ -51,7 +51,7 @@ export class UsersController {
   }
 
   @Auth()
-  @Put('/:id/upload-avatar')
+  @Put('/me/avatar')
   @ApiOperation({ summary: 'Upload an avatar for own profile' })
   @ApiConsumes('multipart/form-data')
   @ApiBody({
@@ -60,7 +60,6 @@ export class UsersController {
   @UseInterceptors(FileInterceptor('file'))
   @SerializeOptions({ type: UserResponseDto })
   async uploadAvatar(
-    @Param('id') id: string,
     @CurrentUser() currentUser: AuthenticatedUser,
     @UploadedFile(
       new ParseFilePipe({
@@ -72,11 +71,11 @@ export class UsersController {
     )
     file: Express.Multer.File,
   ) {
-    return this.usersService.updateAvatar(id, file, currentUser);
+    return this.usersService.updateAvatar(currentUser.sub, file);
   }
 
   @Auth()
-  @Put('/:id')
+  @Patch('/me')
   @ApiOperation({ summary: 'Update user' })
   @ApiOkResponse({
     description: 'User updated successfully',
@@ -86,10 +85,9 @@ export class UsersController {
   @ApiForbiddenResponse({ summary: 'You cannot update another user' })
   @SerializeOptions({ type: UserResponseDto })
   async update(
-    @Param('id') id: string,
     @Body() updateUserDto: UpdateUserDto,
     @CurrentUser() currentUser: AuthenticatedUser,
   ): Promise<UserResponseDto> {
-    return this.usersService.update(id, updateUserDto, currentUser);
+    return this.usersService.update(currentUser.sub, updateUserDto);
   }
 }
