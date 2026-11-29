@@ -5,14 +5,15 @@ import { UsersModule } from '../users/users.module';
 import { JwtModule, JwtSignOptions } from '@nestjs/jwt';
 import { ConfigModule, ConfigType } from '@nestjs/config';
 import jwtConfig from '../config/jwt.config';
-import { PasswordService } from '../password/password.service';
 import { TokensService } from './tokens.service';
 import authConfig from './auth.config';
+import { PasswordModule } from '../password/password.module';
 
 @Module({
   imports: [
     ConfigModule.forFeature(authConfig),
     UsersModule,
+    PasswordModule,
     JwtModule.registerAsync({
       inject: [jwtConfig.KEY],
       global: true,
@@ -24,7 +25,7 @@ import authConfig from './auth.config';
       }),
     }),
   ],
-  providers: [AuthService, PasswordService, TokensService],
+  providers: [AuthService, TokensService],
   controllers: [AuthController],
   exports: [AuthService],
 })
