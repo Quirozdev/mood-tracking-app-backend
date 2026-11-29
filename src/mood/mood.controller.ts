@@ -6,6 +6,7 @@ import {
   Param,
   Put,
   Query,
+  SerializeOptions,
 } from '@nestjs/common';
 import { LogMoodDto } from './dtos/log-mood.dto';
 import {
@@ -26,6 +27,7 @@ import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import type { AuthenticatedUser } from '../auth/types/authenticated-user.type';
 import { GetAveragesQueryDto } from './dtos/get-averages-query.dto';
 import { GetMoodEntriesQueryDto } from './dtos/get-mood-entries-query.dto';
+import { MoodAveragesResponseDto } from './dtos/mood-averages-response-dto';
 
 @Controller('moods')
 @ApiTags('Moods')
@@ -79,6 +81,11 @@ export class MoodController {
       'The last n check-ins of mood entries that will be compared with their n previous check-ins',
     example: 5,
   })
+  @ApiOkResponse({
+    summary: 'Mood averages retrieved successfully',
+    type: MoodAveragesResponseDto,
+  })
+  @SerializeOptions({ type: MoodAveragesResponseDto })
   async getAverages(
     @CurrentUser() user: AuthenticatedUser,
     @Query() query: GetAveragesQueryDto,
@@ -133,8 +140,9 @@ export class MoodController {
   })
   @ApiOkResponse({
     description: 'Mood entry created/updated successfully',
-    type: LogMoodDto,
+    type: MoodEntryResponseDto,
   })
+  @SerializeOptions({ type: MoodEntryResponseDto })
   @ApiBadRequestResponse()
   async logMoodEntry(
     @CurrentUser() user: AuthenticatedUser,

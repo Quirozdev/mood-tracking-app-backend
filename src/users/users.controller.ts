@@ -42,7 +42,7 @@ export class UsersController {
   @ApiOperation({ summary: 'Create an user' })
   @ApiCreatedResponse({
     description: 'User created successfully',
-    type: CreateUserDto,
+    type: UserResponseDto,
   })
   @ApiResponse({ status: 400, description: 'Bad Request' })
   @SerializeOptions({ type: UserResponseDto })
@@ -79,7 +79,7 @@ export class UsersController {
   @ApiOperation({ summary: 'Update user' })
   @ApiOkResponse({
     description: 'User updated successfully',
-    type: UpdateUserDto,
+    type: UserResponseDto,
   })
   @ApiBadRequestResponse()
   @ApiForbiddenResponse({ summary: 'You cannot update another user' })

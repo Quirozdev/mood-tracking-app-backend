@@ -71,7 +71,7 @@ export class UsersService {
 
     try {
       savedUser = await this.usersRepository.save(user);
-      return savedUser;
+      return this.mapUserWithAvatar(savedUser);
     } catch (error) {
       if (isUniqueViolation(error)) {
         throw new ConflictException('An user with this email already exists');
@@ -83,7 +83,8 @@ export class UsersService {
   async update(userId: string, updateUserDto: UpdateUserDto) {
     const user = await this.findUserById(userId);
     const mergedUser = this.usersRepository.merge(user, updateUserDto);
-    return await this.usersRepository.save(mergedUser);
+    const savedUser = await this.usersRepository.save(mergedUser);
+    return this.mapUserWithAvatar(savedUser);
   }
 
   async updateAvatar(userId: string, file: Express.Multer.File) {
