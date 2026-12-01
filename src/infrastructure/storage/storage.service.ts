@@ -20,11 +20,16 @@ export class StorageService implements OnModuleDestroy {
     private readonly config: ConfigType<typeof storageConfig>,
   ) {}
 
-  async upload(buffer: Buffer<ArrayBufferLike>, key: string) {
+  async upload(
+    buffer: Buffer<ArrayBufferLike>,
+    key: string,
+    contentType: string,
+  ) {
     const params: PutObjectCommandInput = {
       Bucket: this.config.bucket,
       Key: key,
       Body: buffer,
+      ContentType: contentType,
     };
 
     await this.s3.send(new PutObjectCommand(params));

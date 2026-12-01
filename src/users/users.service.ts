@@ -93,6 +93,7 @@ export class UsersService {
     const key = await this.storageService.upload(
       file.buffer,
       `users/${userId}/avatar`,
+      file.mimetype,
     );
 
     user.avatarKey = key;
