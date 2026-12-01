@@ -24,7 +24,7 @@ export class MoodEntry {
   @Column({ type: 'varchar', length: 55 })
   mood!: Mood;
 
-  @Column({ type: 'simple-array' })
+  @Column({ type: 'text', array: true })
   feelings!: Feeling[];
 
   @Column({ type: 'varchar', length: 150 })
