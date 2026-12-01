@@ -4,6 +4,7 @@ import appConfig from './app.config';
 import databaseConfig from './database.config';
 import jwtConfig from './jwt.config';
 import { envValidationSchema } from './env.validation';
+import authConfig from '../auth/auth.config';
 
 @Module({
   imports: [
@@ -15,7 +16,7 @@ import { envValidationSchema } from './env.validation';
         allowUnknown: true,
         abortEarly: true,
       },
-      load: [appConfig, databaseConfig, jwtConfig],
+      load: [appConfig, databaseConfig, jwtConfig, authConfig],
     }),
   ],
 })

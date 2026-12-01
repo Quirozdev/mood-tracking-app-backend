@@ -6,12 +6,15 @@ import cookieParser from 'cookie-parser';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { join } from 'path';
 import helmet from 'helmet';
+import { ConfigService } from '@nestjs/config';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
 
+  const config = app.get(ConfigService);
+
   app.enableCors({
-    origin: [process.env.FRONTEND_BASE_URL as string],
+    origin: config.getOrThrow<string>('app.frontendBaseUrl'),
     credentials: true,
   });
 
@@ -38,7 +41,7 @@ async function bootstrap() {
     }),
   );
 
-  const config = new DocumentBuilder()
+  const swaggerConfig = new DocumentBuilder()
     .setTitle('Mood Tracking App API')
     .setDescription('API for Mood Tracking App project')
     .setVersion('1.0')
@@ -53,17 +56,17 @@ async function bootstrap() {
     })
     .addSecurityRequirements('bearer')
     .build();
-  const document = SwaggerModule.createDocument(app, config);
+  const document = SwaggerModule.createDocument(app, swaggerConfig);
   SwaggerModule.setup('api', app, document, {
     swaggerOptions: {
       persistAuthorization: true,
     },
   });
 
-  const PORT = process.env.PORT ?? 3000;
+  const PORT = config.getOrThrow<number>('app.port');
 
   await app.listen(PORT, () => {
-    console.log(`Running at port: ${PORT} (${process.env.NODE_ENV} mode)`);
+    console.log(`Running at port: ${PORT} (${config.get('app.nodeEnv')} mode)`);
   });
 }
 
