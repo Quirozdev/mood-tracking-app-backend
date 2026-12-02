@@ -28,3 +28,5 @@ COPY --from=builder --chown=node:node /app/dist ./dist
 USER node
 
 EXPOSE 10000
+
+CMD ["node", "dist/main.js"]
