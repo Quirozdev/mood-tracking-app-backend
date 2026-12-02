@@ -3,6 +3,16 @@ Dockerfile
 node_modules
 npm-debug.log
 dist
-.git
 .prettierrc
 README.md
+coverage
+data
+
+.git
+.github
+
+.env
+.env.*
+!.env.example
+
+npm-debug.log

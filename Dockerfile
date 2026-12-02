@@ -1,4 +1,5 @@
-FROM node:24
+# Build stage
+FROM node:24-bookworm-slim AS builder
 
 WORKDIR /app
 
@@ -8,6 +9,22 @@ RUN npm ci
 
 COPY . .
 
-EXPOSE 3000
+RUN npm run build
 
-CMD ["npm", "run", "start:dev"]
+# Production stage
+FROM node:24-bookworm-slim AS production
+
+WORKDIR /app
+
+ENV NODE_ENV=production
+
+COPY package*.json ./
+
+RUN npm ci --omit=dev \
+    && npm cache clean --force
+
+COPY --from=builder --chown=node:node /app/dist ./dist
+
+USER node
+
+EXPOSE 10000
