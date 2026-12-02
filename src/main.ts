@@ -65,7 +65,7 @@ async function bootstrap() {
 
   const PORT = config.getOrThrow<number>('app.port');
 
-  await app.listen(PORT, () => {
+  await app.listen(PORT, '0.0.0.0', () => {
     console.log(`Running at port: ${PORT} (${config.get('app.nodeEnv')} mode)`);
   });
 }
