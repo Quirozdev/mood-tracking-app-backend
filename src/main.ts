@@ -41,6 +41,8 @@ async function bootstrap() {
     }),
   );
 
+  app.setGlobalPrefix('api/v1');
+
   const swaggerConfig = new DocumentBuilder()
     .setTitle('Mood Tracking App API')
     .setDescription('API for Mood Tracking App project')
@@ -56,8 +58,11 @@ async function bootstrap() {
     })
     .addSecurityRequirements('bearer')
     .build();
+
   const document = SwaggerModule.createDocument(app, swaggerConfig);
-  SwaggerModule.setup('api', app, document, {
+
+  SwaggerModule.setup('docs', app, document, {
+    useGlobalPrefix: true,
     swaggerOptions: {
       persistAuthorization: true,
     },
