@@ -1,6 +1,6 @@
 import { createParamDecorator, ExecutionContext } from '@nestjs/common';
-import { AuthenticatedRequest } from '../types/authenticated-request.type';
-import { AuthenticatedUser } from '../types/authenticated-user.type';
+import { AuthenticatedRequest } from '@/auth/types/authenticated-request.type';
+import { AuthenticatedUser } from '@/auth/types/authenticated-user.type';
 
 export const CurrentUser = createParamDecorator<
   keyof AuthenticatedUser | undefined

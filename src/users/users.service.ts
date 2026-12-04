@@ -3,15 +3,15 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { CreateUserDto } from './dto/create-user.dto';
+import { CreateUserDto } from '@/users/dtos/create-user.dto';
 import { Repository } from 'typeorm';
-import { User } from './entities/user.entity';
+import { User } from '@/users/entities/user.entity';
 import { InjectRepository } from '@nestjs/typeorm';
-import { PasswordService } from '../password/password.service';
-import { UpdateUserDto } from './dto/update-user-dto';
-import { isUniqueViolation } from '../common/database/is-unique-violation';
-import { StorageService } from '../infrastructure/storage/storage.service';
-import { UserResponseDto } from './dto/user-reponse.dto';
+import { PasswordService } from '@/password/password.service';
+import { UpdateUserDto } from '@/users/dtos/update-user-dto';
+import { isUniqueViolation } from '@/common/database/is-unique-violation';
+import { StorageService } from '@/infrastructure/storage/storage.service';
+import { UserResponseDto } from '@/users/dtos/user-reponse.dto';
 
 @Injectable()
 export class UsersService {

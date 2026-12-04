@@ -1,8 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { MoodEntry } from './entities/mood-entry.entity';
+import { MoodEntry } from '@/mood/entities/mood-entry.entity';
 import { Repository } from 'typeorm';
-import { LogMoodDto } from './dtos/log-mood.dto';
+import { LogMoodDto } from '@/mood/dtos/log-mood.dto';
 import {
   moodToValue,
   sleepHoursToValue,

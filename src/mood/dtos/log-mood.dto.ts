@@ -8,9 +8,9 @@ import {
   IsString,
   MaxLength,
 } from 'class-validator';
-import { Mood } from '../enums/mood.enum';
-import { Feeling } from '../enums/feeling.enum';
-import { SleepHours } from '../enums/sleep-hours.enum';
+import { Mood } from '@/mood/enums/mood.enum';
+import { Feeling } from '@/mood/enums/feeling.enum';
+import { SleepHours } from '@/mood/enums/sleep-hours.enum';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class LogMoodDto {

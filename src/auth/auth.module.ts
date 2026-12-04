@@ -1,13 +1,13 @@
 import { Module } from '@nestjs/common';
-import { AuthController } from './auth.controller';
-import { AuthService } from './auth.service';
-import { UsersModule } from '../users/users.module';
+import { AuthController } from '@/auth/auth.controller';
+import { AuthService } from '@/auth/auth.service';
+import { UsersModule } from '@/users/users.module';
 import { JwtModule, JwtSignOptions } from '@nestjs/jwt';
 import { ConfigModule, ConfigType } from '@nestjs/config';
-import jwtConfig from '../config/jwt.config';
-import { TokensService } from './tokens.service';
-import authConfig from './auth.config';
-import { PasswordModule } from '../password/password.module';
+import jwtConfig from '@/config/jwt.config';
+import { TokensService } from '@/auth/tokens.service';
+import authConfig from '@/auth/auth.config';
+import { PasswordModule } from '@/password/password.module';
 
 @Module({
   imports: [

@@ -9,8 +9,8 @@ import {
   Res,
   SerializeOptions,
 } from '@nestjs/common';
-import { AuthService } from './auth.service';
-import { SignInDto } from './dto/sign-in.dto';
+import { AuthService } from '@/auth/auth.service';
+import { SignInDto } from '@/auth/dtos/sign-in.dto';
 import {
   ApiNoContentResponse,
   ApiOkResponse,
@@ -18,15 +18,15 @@ import {
   ApiUnauthorizedResponse,
 } from '@nestjs/swagger';
 import type { Response } from 'express';
-import { Cookies } from '../common/decorators/cookies.decorator';
-import { UserResponseDto } from '../users/dto/user-reponse.dto';
-import { Auth } from './decorators/auth.decorator';
-import { CurrentUser } from './decorators/current-user.decorator';
-import type { AuthenticatedUser } from './types/authenticated-user.type';
+import { Cookies } from '@/common/decorators/cookies.decorator';
+import { UserResponseDto } from '@/users/dtos/user-reponse.dto';
+import { Auth } from '@/auth/decorators/auth.decorator';
+import { CurrentUser } from '@/auth/decorators/current-user.decorator';
+import type { AuthenticatedUser } from '@/auth/types/authenticated-user.type';
 import { Throttle } from '@nestjs/throttler';
-import authConfig from './auth.config';
+import authConfig from '@/auth/auth.config';
 import type { ConfigType } from '@nestjs/config';
-import { AccessTokenResponseDto } from './dto/access-token-response.dto';
+import { AccessTokenResponseDto } from '@/auth/dtos/access-token-response.dto';
 
 @Controller('auth')
 export class AuthController {

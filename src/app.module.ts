@@ -4,15 +4,15 @@ import {
   Module,
   NestModule,
 } from '@nestjs/common';
-import { DatabaseModule } from './infrastructure/database/database.module';
-import { UsersModule } from './users/users.module';
-import { AuthModule } from './auth/auth.module';
-import { ConfigurationModule } from './config/configuration.module';
+import { DatabaseModule } from '@/infrastructure/database/database.module';
+import { UsersModule } from '@/users/users.module';
+import { AuthModule } from '@/auth/auth.module';
+import { ConfigurationModule } from '@/config/configuration.module';
 import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
-import { MoodModule } from './mood/mood.module';
-import { LoggerMiddleware } from './common/middlewares/logger.middleware';
+import { MoodModule } from '@/mood/mood.module';
+import { LoggerMiddleware } from '@/common/middlewares/logger.middleware';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
-import { HealthModule } from './health/health.module';
+import { HealthModule } from '@/health/health.module';
 
 @Module({
   imports: [

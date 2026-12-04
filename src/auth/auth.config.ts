@@ -1,5 +1,5 @@
 import { registerAs } from '@nestjs/config';
-import type { AuthConfig } from './types/auth-config.type';
+import type { AuthConfig } from '@/auth/types/auth-config.type';
 
 export default registerAs('auth', (): AuthConfig => ({
   refreshTokenCookie: {

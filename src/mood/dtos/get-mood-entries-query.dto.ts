@@ -1,5 +1,5 @@
 import { IsDateString, IsOptional } from 'class-validator';
-import { IsAfterOrEqualDate } from '../../common/validators/is-after-or-equal-date.validator';
+import { IsAfterOrEqualDate } from '@/common/validators/is-after-or-equal-date.validator';
 
 export class GetMoodEntriesQueryDto {
   @IsDateString({ strict: true })

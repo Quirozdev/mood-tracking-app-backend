@@ -22,15 +22,15 @@ import {
   ApiResponse,
   ApiTags,
 } from '@nestjs/swagger';
-import { UsersService } from './users.service';
-import { CreateUserDto } from './dto/create-user.dto';
-import { UserResponseDto } from './dto/user-reponse.dto';
+import { UsersService } from '@/users/users.service';
+import { CreateUserDto } from '@/users/dtos/create-user.dto';
+import { UserResponseDto } from '@/users/dtos/user-reponse.dto';
 import type { Express } from 'express';
-import { UploadAvatarDto } from './dto/upload-avatar.dto';
-import { UpdateUserDto } from './dto/update-user-dto';
-import { Auth } from '../auth/decorators/auth.decorator';
-import { CurrentUser } from '../auth/decorators/current-user.decorator';
-import type { AuthenticatedUser } from '../auth/types/authenticated-user.type';
+import { UploadAvatarDto } from '@/users/dtos/upload-avatar.dto';
+import { UpdateUserDto } from '@/users/dtos/update-user-dto';
+import { Auth } from '@/auth/decorators/auth.decorator';
+import { CurrentUser } from '@/auth/decorators/current-user.decorator';
+import type { AuthenticatedUser } from '@/auth/types/authenticated-user.type';
 import { FileInterceptor } from '@nestjs/platform-express';
 
 @Controller('users')

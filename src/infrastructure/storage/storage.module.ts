@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
-import { StorageService } from './storage.service';
+import { StorageService } from '@/infrastructure/storage/storage.service';
 import { ConfigModule, type ConfigType } from '@nestjs/config';
-import storageConfig from './storage.config';
-import { S3_CLIENT } from './storage.const';
+import storageConfig from '@/infrastructure/storage/storage.config';
+import { S3_CLIENT } from '@/infrastructure/storage/storage.const';
 import { S3Client } from '@aws-sdk/client-s3';
 
 @Module({

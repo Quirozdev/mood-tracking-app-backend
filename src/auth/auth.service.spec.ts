@@ -1,11 +1,11 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { AuthService } from './auth.service';
-import { UsersService } from '../users/users.service';
-import { PasswordService } from '../password/password.service';
+import { AuthService } from '@/auth/auth.service';
+import { UsersService } from '@/users/users.service';
+import { PasswordService } from '@/password/password.service';
 import { UnauthorizedException } from '@nestjs/common';
-import { User } from '../users/entities/user.entity';
+import { User } from '@/users/entities/user.entity';
 import { ConfigService } from '@nestjs/config';
-import { TokensService } from './tokens.service';
+import { TokensService } from '@/auth/tokens.service';
 
 describe('AuthService', () => {
   let authService: AuthService;

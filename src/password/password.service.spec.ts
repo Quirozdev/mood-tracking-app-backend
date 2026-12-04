@@ -1,5 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { PasswordService } from './password.service';
+import { PasswordService } from '@/password/password.service';
 
 describe('PasswordService', () => {
   let passwordService: PasswordService;

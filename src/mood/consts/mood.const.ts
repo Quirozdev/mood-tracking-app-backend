@@ -1,5 +1,5 @@
-import { Mood } from '../enums/mood.enum';
-import { SleepHours } from '../enums/sleep-hours.enum';
+import { Mood } from '@/mood/enums/mood.enum';
+import { SleepHours } from '@/mood/enums/sleep-hours.enum';
 
 export const moodToValue: Record<Mood, number> = {
   [Mood.VERY_SAD]: -2,

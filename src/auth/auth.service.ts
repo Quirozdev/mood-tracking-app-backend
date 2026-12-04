@@ -1,7 +1,7 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
-import { UsersService } from '../users/users.service';
-import { PasswordService } from '../password/password.service';
-import { TokensService } from './tokens.service';
+import { UsersService } from '@/users/users.service';
+import { PasswordService } from '@/password/password.service';
+import { TokensService } from '@/auth/tokens.service';
 
 @Injectable()
 export class AuthService {

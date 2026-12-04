@@ -8,7 +8,7 @@ import {
   Query,
   SerializeOptions,
 } from '@nestjs/common';
-import { LogMoodDto } from './dtos/log-mood.dto';
+import { LogMoodDto } from '@/mood/dtos/log-mood.dto';
 import {
   ApiBadRequestResponse,
   ApiNotFoundResponse,
@@ -18,16 +18,16 @@ import {
   ApiQuery,
   ApiTags,
 } from '@nestjs/swagger';
-import { MoodService } from './mood.service';
-import { MoodEntryParamsDto } from './dtos/mood-entry-params.dto';
-import { MoodEntryResponseDto } from './dtos/mood-entry-response.dto';
-import { GetMoodEntriesResponseDto } from './dtos/get-mood-entries-response.dto';
-import { Auth } from '../auth/decorators/auth.decorator';
-import { CurrentUser } from '../auth/decorators/current-user.decorator';
-import type { AuthenticatedUser } from '../auth/types/authenticated-user.type';
-import { GetAveragesQueryDto } from './dtos/get-averages-query.dto';
-import { GetMoodEntriesQueryDto } from './dtos/get-mood-entries-query.dto';
-import { MoodAveragesResponseDto } from './dtos/mood-averages-response-dto';
+import { MoodService } from '@/mood/mood.service';
+import { MoodEntryParamsDto } from '@/mood/dtos/mood-entry-params.dto';
+import { MoodEntryResponseDto } from '@/mood/dtos/mood-entry-response.dto';
+import { GetMoodEntriesResponseDto } from '@/mood/dtos/get-mood-entries-response.dto';
+import { Auth } from '@/auth/decorators/auth.decorator';
+import { CurrentUser } from '@/auth/decorators/current-user.decorator';
+import type { AuthenticatedUser } from '@/auth/types/authenticated-user.type';
+import { GetAveragesQueryDto } from '@/mood/dtos/get-averages-query.dto';
+import { GetMoodEntriesQueryDto } from '@/mood/dtos/get-mood-entries-query.dto';
+import { MoodAveragesResponseDto } from '@/mood/dtos/mood-averages-response-dto';
 
 @Controller('moods')
 @ApiTags('Moods')

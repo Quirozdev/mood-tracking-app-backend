@@ -1,10 +1,10 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { UsersService } from './users.service';
+import { UsersService } from '@/users/users.service';
 import { getRepositoryToken } from '@nestjs/typeorm';
-import { User } from './entities/user.entity';
+import { User } from '@/users/entities/user.entity';
 import { Repository } from 'typeorm';
-import { PasswordService } from '../password/password.service';
-import { CreateUserDto } from './dto/create-user.dto';
+import { PasswordService } from '@/password/password.service';
+import { CreateUserDto } from '@/users/dtos/create-user.dto';
 
 describe('UsersService', () => {
   let usersService: UsersService;
