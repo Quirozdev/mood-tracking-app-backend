@@ -12,6 +12,8 @@ async function bootstrap() {
 
   const config = app.get(ConfigService);
 
+  app.enableShutdownHooks();
+
   app.enableCors({
     origin: config.getOrThrow<string>('app.frontendBaseUrl'),
     credentials: true,
