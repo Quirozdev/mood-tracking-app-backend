@@ -3,6 +3,7 @@ import request from 'supertest';
 import { DataSource } from 'typeorm';
 import { cleanDatabase } from './utils/clean-database';
 import { initializeTestingApp } from './utils/initialize-testing-app';
+import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest';
 
 describe('UsersController (e2e)', () => {
   let app: INestApplication;

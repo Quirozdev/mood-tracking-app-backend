@@ -5,6 +5,8 @@ import { User } from '@/users/entities/user.entity';
 import { Repository } from 'typeorm';
 import { PasswordService } from '@/password/password.service';
 import { CreateUserDto } from '@/users/dtos/create-user.dto';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { StorageService } from '@/infrastructure/storage/storage.service';
 
 describe('UsersService', () => {
   let usersService: UsersService;
@@ -18,12 +20,19 @@ describe('UsersService', () => {
         {
           provide: getRepositoryToken(User),
           useValue: {
-            create: jest.fn((createUserDto: CreateUserDto) => createUserDto),
-            save: jest.fn(),
-            findOne: jest.fn(),
+            create: vi.fn((createUserDto: CreateUserDto) => createUserDto),
+            save: vi.fn(),
+            findOne: vi.fn(),
           },
         },
         PasswordService,
+        {
+          provide: StorageService,
+          useValue: {
+            getPresignedDownloadUrl: vi.fn(),
+            upload: vi.fn(),
+          },
+        },
       ],
     }).compile();
 
@@ -53,10 +62,11 @@ describe('UsersService', () => {
         password: hashedPassword,
         createdAt: new Date(),
         updatedAt: new Date(),
+        avatarKey: '',
       };
 
-      jest.spyOn(passwordService, 'hash').mockResolvedValue(hashedPassword);
-      jest.spyOn(usersRepository, 'save').mockResolvedValue(user);
+      vi.spyOn(passwordService, 'hash').mockResolvedValue(hashedPassword);
+      vi.spyOn(usersRepository, 'save').mockResolvedValue(user);
 
       const result = await usersService.create(createUserDto);
 
@@ -72,7 +82,7 @@ describe('UsersService', () => {
         password: hashedPassword,
       });
 
-      expect(result).toEqual(user);
+      expect(result).toEqual({ ...user, avatarUrl: null });
     });
   });
 
@@ -88,9 +98,10 @@ describe('UsersService', () => {
         password: hashedPassword,
         createdAt: new Date(),
         updatedAt: new Date(),
+        avatarKey: '',
       };
 
-      jest.spyOn(usersRepository, 'findOne').mockResolvedValue(user);
+      vi.spyOn(usersRepository, 'findOne').mockResolvedValue(user);
 
       const result = await usersService.findUserByEmail(email);
 
@@ -105,7 +116,7 @@ describe('UsersService', () => {
     it('should return null when user does not exist', async () => {
       const email = 'test@email.com';
 
-      jest.spyOn(usersRepository, 'findOne').mockResolvedValue(null);
+      vi.spyOn(usersRepository, 'findOne').mockResolvedValue(null);
 
       const result = await usersService.findUserByEmail(email);
 

@@ -61,3 +61,6 @@ public/uploads
 
 # Floci
 /data
+
+# Vitest reports and artifacts
+.vitest/

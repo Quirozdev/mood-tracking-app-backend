@@ -6,6 +6,7 @@ import { UnauthorizedException } from '@nestjs/common';
 import { User } from '@/users/entities/user.entity';
 import { ConfigService } from '@nestjs/config';
 import { TokensService } from '@/auth/tokens.service';
+import { describe, beforeEach, vi, expect, it } from 'vitest';
 
 describe('AuthService', () => {
   let authService: AuthService;
@@ -21,20 +22,20 @@ describe('AuthService', () => {
         {
           provide: UsersService,
           useValue: {
-            findUserByEmail: jest.fn(),
+            findUserByEmail: vi.fn(),
           },
         },
         {
           provide: PasswordService,
           useValue: {
-            compare: jest.fn(),
+            compare: vi.fn(),
           },
         },
         {
           provide: TokensService,
           useValue: {
-            generateAccessToken: jest.fn(),
-            generateRefreshToken: jest.fn(),
+            generateAccessToken: vi.fn(),
+            generateRefreshToken: vi.fn(),
           },
         },
       ],
@@ -52,7 +53,7 @@ describe('AuthService', () => {
 
   describe('signIn', () => {
     it('should throw unauthorized exception on non existing user', async () => {
-      jest.spyOn(usersService, 'findUserByEmail').mockResolvedValue(null);
+      vi.spyOn(usersService, 'findUserByEmail').mockResolvedValue(null);
 
       await expect(
         authService.signIn('test2@gmail.com', 'Test1234.'),
@@ -79,8 +80,8 @@ describe('AuthService', () => {
         updatedAt: new Date(),
       };
 
-      jest.spyOn(usersService, 'findUserByEmail').mockResolvedValue(user);
-      jest.spyOn(passwordService, 'compare').mockResolvedValue(false);
+      vi.spyOn(usersService, 'findUserByEmail').mockResolvedValue(user);
+      vi.spyOn(passwordService, 'compare').mockResolvedValue(false);
 
       await expect(
         authService.signIn('test@gmail.com', 'Test1234.'),
@@ -100,14 +101,14 @@ describe('AuthService', () => {
         updatedAt: new Date(),
       };
 
-      jest.spyOn(usersService, 'findUserByEmail').mockResolvedValue(user);
-      jest.spyOn(passwordService, 'compare').mockResolvedValue(true);
-      jest
-        .spyOn(tokensService, 'generateAccessToken')
-        .mockResolvedValueOnce('accessToken');
-      jest
-        .spyOn(tokensService, 'generateRefreshToken')
-        .mockResolvedValueOnce('refreshToken');
+      vi.spyOn(usersService, 'findUserByEmail').mockResolvedValue(user);
+      vi.spyOn(passwordService, 'compare').mockResolvedValue(true);
+      vi.spyOn(tokensService, 'generateAccessToken').mockResolvedValueOnce(
+        'accessToken',
+      );
+      vi.spyOn(tokensService, 'generateRefreshToken').mockResolvedValueOnce(
+        'refreshToken',
+      );
 
       const result = await authService.signIn(user.email, 'Test1234.');
 
