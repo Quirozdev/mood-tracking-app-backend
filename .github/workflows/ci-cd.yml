@@ -39,6 +39,9 @@ jobs:
       - name: Run unit tests
         run: npm test
 
+      - name: Prepare E2E environment
+        run: cp .env.test.example .env.test
+
       - name: Run E2E tests
         run: npm run test:e2e
 
