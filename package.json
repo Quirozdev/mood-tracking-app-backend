@@ -24,6 +24,7 @@
     "test:watch": "vitest --project unit",
     "test:infra:up": "docker compose --env-file .env.test -p mood-tracking-app-test up -d --wait --wait-timeout 60",
     "test:infra:down": "docker compose --env-file .env.test -p mood-tracking-app-test down -v",
+    "test:storage:setup": "node --env-file=.env.test scripts/create-test-bucket.js",
     "test:e2e": "bash ./scripts/test-e2e.sh"
   },
   "dependencies": {
