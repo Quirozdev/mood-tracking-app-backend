@@ -1,3 +1,4 @@
+import { API_PREFIX } from '@/bootstrap/constants';
 import { INestApplication, ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import cookieParser from 'cookie-parser';
@@ -30,5 +31,5 @@ export function configureApp(app: INestApplication): void {
     }),
   );
 
-  app.setGlobalPrefix('api/v1');
+  app.setGlobalPrefix(API_PREFIX);
 }
