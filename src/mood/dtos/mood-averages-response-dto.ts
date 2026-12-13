@@ -1,3 +1,5 @@
+import { Mood } from '@/mood/enums/mood.enum';
+import { SleepHours } from '@/mood/enums/sleep-hours.enum';
 import { ApiProperty } from '@nestjs/swagger';
 import { Expose, Type } from 'class-transformer';
 
@@ -13,12 +15,13 @@ class AveragePeriodDto {
 
   @Expose()
   @ApiProperty({
-    type: Number,
+    type: String,
+    enum: [...Object.values(Mood), ...Object.values(SleepHours)],
     nullable: true,
-    description: 'Corresponding value for mood or sleep hours',
-    example: 2,
+    description: 'Corresponding value for mood or sleep hours value',
+    example: Mood.HAPPY,
   })
-  value!: number | null;
+  value!: Mood | SleepHours | null;
 
   @Expose()
   @ApiProperty({

@@ -1,11 +1,9 @@
 import { NestFactory } from '@nestjs/core';
-import { ValidationPipe } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from '@/app.module';
-import cookieParser from 'cookie-parser';
 import { NestExpressApplication } from '@nestjs/platform-express';
-import helmet from 'helmet';
 import { ConfigService } from '@nestjs/config';
+import { configureApp } from '@/bootstrap/configure-app';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
@@ -14,31 +12,7 @@ async function bootstrap() {
 
   app.enableShutdownHooks();
 
-  app.enableCors({
-    origin: config.getOrThrow<string>('app.frontendBaseUrl'),
-    credentials: true,
-  });
-
-  app.use(
-    helmet({
-      crossOriginResourcePolicy: false,
-    }),
-  );
-
-  app.use(cookieParser());
-
-  app.useGlobalPipes(
-    new ValidationPipe({
-      whitelist: true,
-      forbidNonWhitelisted: true,
-      transform: true,
-      transformOptions: {
-        enableImplicitConversion: true,
-      },
-    }),
-  );
-
-  app.setGlobalPrefix('api/v1');
+  configureApp(app);
 
   const swaggerConfig = new DocumentBuilder()
     .setTitle('Mood Tracking App API')

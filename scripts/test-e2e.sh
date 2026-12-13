@@ -11,4 +11,5 @@ trap cleanup EXIT
 npm run test:infra:up
 npm run migration:run:test
 
-NODE_ENV=test npx jest --config ./test/jest-e2e.json --runInBand
+NODE_OPTIONS="${NODE_OPTIONS:+$NODE_OPTIONS }--experimental-vm-modules" \
+  npx jest --config ./test/jest-e2e.json --runInBand

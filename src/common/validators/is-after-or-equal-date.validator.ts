@@ -21,6 +21,12 @@ export function IsAfterOrEqualDate(
           const relatedValue = (args.object as Record<string, unknown>)[
             relatedPropertyName
           ];
+
+          // Dont compare if only 0 or 1 date is provided
+          if (relatedValue === undefined || relatedValue === null) {
+            return true;
+          }
+
           return (
             typeof value === 'string' &&
             typeof relatedValue === 'string' &&
