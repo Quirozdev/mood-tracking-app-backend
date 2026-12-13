@@ -6,7 +6,6 @@ import { UnauthorizedException } from '@nestjs/common';
 import { User } from '@/users/entities/user.entity';
 import { ConfigService } from '@nestjs/config';
 import { TokensService } from '@/auth/tokens.service';
-import { describe, beforeEach, vi, expect, it } from 'vitest';
 
 describe('AuthService', () => {
   let authService: AuthService;
@@ -22,20 +21,20 @@ describe('AuthService', () => {
         {
           provide: UsersService,
           useValue: {
-            findUserByEmail: vi.fn(),
+            findUserByEmail: jest.fn(),
           },
         },
         {
           provide: PasswordService,
           useValue: {
-            compare: vi.fn(),
+            compare: jest.fn(),
           },
         },
         {
           provide: TokensService,
           useValue: {
-            generateAccessToken: vi.fn(),
-            generateRefreshToken: vi.fn(),
+            generateAccessToken: jest.fn(),
+            generateRefreshToken: jest.fn(),
           },
         },
       ],
@@ -53,7 +52,7 @@ describe('AuthService', () => {
 
   describe('signIn', () => {
     it('should throw unauthorized exception on non existing user', async () => {
-      vi.spyOn(usersService, 'findUserByEmail').mockResolvedValue(null);
+      jest.spyOn(usersService, 'findUserByEmail').mockResolvedValue(null);
 
       await expect(
         authService.signIn('test2@gmail.com', 'Test1234.'),
@@ -75,13 +74,13 @@ describe('AuthService', () => {
         name: 'Test',
         email: 'test@gmail.com',
         password: 'hashedPassword',
-        avatarUrl: '',
+        avatarKey: '',
         createdAt: new Date(),
         updatedAt: new Date(),
       };
 
-      vi.spyOn(usersService, 'findUserByEmail').mockResolvedValue(user);
-      vi.spyOn(passwordService, 'compare').mockResolvedValue(false);
+      jest.spyOn(usersService, 'findUserByEmail').mockResolvedValue(user);
+      jest.spyOn(passwordService, 'compare').mockResolvedValue(false);
 
       await expect(
         authService.signIn('test@gmail.com', 'Test1234.'),
@@ -97,18 +96,19 @@ describe('AuthService', () => {
         name: 'Test',
         email: 'test@gmail.com',
         password: 'hashedPassword',
+        avatarKey: '',
         createdAt: new Date(),
         updatedAt: new Date(),
       };
 
-      vi.spyOn(usersService, 'findUserByEmail').mockResolvedValue(user);
-      vi.spyOn(passwordService, 'compare').mockResolvedValue(true);
-      vi.spyOn(tokensService, 'generateAccessToken').mockResolvedValueOnce(
-        'accessToken',
-      );
-      vi.spyOn(tokensService, 'generateRefreshToken').mockResolvedValueOnce(
-        'refreshToken',
-      );
+      jest.spyOn(usersService, 'findUserByEmail').mockResolvedValue(user);
+      jest.spyOn(passwordService, 'compare').mockResolvedValue(true);
+      jest
+        .spyOn(tokensService, 'generateAccessToken')
+        .mockResolvedValueOnce('accessToken');
+      jest
+        .spyOn(tokensService, 'generateRefreshToken')
+        .mockResolvedValueOnce('refreshToken');
 
       const result = await authService.signIn(user.email, 'Test1234.');
 

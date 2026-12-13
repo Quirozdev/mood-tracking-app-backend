@@ -16,12 +16,6 @@ export default defineConfig({
           include: ['src/**/*.spec.ts'],
         },
       },
-      {
-        test: {
-          name: 'e2e',
-          include: ['test/**/*.e2e-spec.ts'],
-        },
-      },
     ],
   },
 });

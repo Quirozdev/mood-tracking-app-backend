@@ -22,7 +22,7 @@ export class HealthController {
   @HealthCheck()
   ready() {
     return this.health.check([
-      () => this.db.pingCheck('database').withTimeout('1s'),
+      () => this.db.pingCheck('database', { timeout: 1000 }),
     ]);
   }
 }
