@@ -12,12 +12,10 @@ const jwtConfig = {
 
 const payload = {
   sub: 'user-id',
-  email: 'test@email.com',
 };
 
 interface TokenClaims {
   sub: string;
-  email: string;
   iat: number;
   exp: number;
 }
