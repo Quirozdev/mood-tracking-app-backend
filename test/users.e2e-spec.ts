@@ -7,11 +7,7 @@ import { User } from '@/users/entities/user.entity';
 import type { Server } from 'node:http';
 import { API_ROUTES } from './utils/api-routes.const';
 import { createAuthenticatedUser } from './utils/create-authenticated-user';
-
-const validUser = {
-  email: 'test@email.com',
-  password: 'Password1234.',
-};
+import { validUserCredentials } from './fixtures/user.fixture';
 
 const VALID_PNG = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAEElEQVR4AQEFAPr/AAAAAAAABQABZHiVOAAAAABJRU5ErkJggg==',
@@ -36,7 +32,7 @@ describe('Users (e2e)', () => {
   describe(`POST ${API_ROUTES.users}`, () => {
     it('should create a user and return its public profile', async () => {
       const payload = {
-        ...validUser,
+        ...validUserCredentials,
         email: '  TEST@EMAIL.COM ',
       };
 
@@ -68,33 +64,33 @@ describe('Users (e2e)', () => {
     it('should reject an invalid email', async () => {
       await request(app.getHttpServer())
         .post(API_ROUTES.users)
-        .send({ ...validUser, email: 'invalid-email' })
+        .send({ ...validUserCredentials, email: 'invalid-email' })
         .expect(400);
     });
 
     it('should reject a weak passord', async () => {
       await request(app.getHttpServer())
         .post(API_ROUTES.users)
-        .send({ ...validUser, password: 'invalid' })
+        .send({ ...validUserCredentials, password: 'invalid' })
         .expect(400);
     });
 
     it('should reject unexpected properties', async () => {
       await request(app.getHttpServer())
         .post(API_ROUTES.users)
-        .send({ ...validUser, role: 'admin' })
+        .send({ ...validUserCredentials, role: 'admin' })
         .expect(400);
     });
 
     it('should reject an email that already belongs to an user', async () => {
       await request(app.getHttpServer())
         .post(API_ROUTES.users)
-        .send(validUser)
+        .send(validUserCredentials)
         .expect(201);
 
       await request(app.getHttpServer())
         .post(API_ROUTES.users)
-        .send({ ...validUser, email: '  TEST@EMAIL.COM ' })
+        .send({ ...validUserCredentials, email: '  TEST@EMAIL.COM ' })
         .expect(409);
     });
   });

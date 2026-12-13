@@ -3,15 +3,12 @@ import { INestApplication } from '@nestjs/common';
 import type { Server } from 'node:http';
 import request from 'supertest';
 import { API_ROUTES } from './api-routes.const';
-
-const defaultCredentials = {
-  email: 'test@email.com',
-  password: 'Password1234.',
-};
+import { validUserCredentials } from '../fixtures/user.fixture';
+import { getAccessToken } from './get-access-token';
 
 export async function createAuthenticatedUser(
   app: INestApplication<Server>,
-  credentials: CreateUserDto = defaultCredentials,
+  credentials: CreateUserDto = validUserCredentials,
 ): Promise<{ accessToken: string; credentials: CreateUserDto }> {
   await request(app.getHttpServer())
     .post(API_ROUTES.users)
@@ -25,14 +22,7 @@ export async function createAuthenticatedUser(
 
   const body: unknown = loginResponse.body;
 
-  if (
-    typeof body !== 'object' ||
-    body === null ||
-    !('accessToken' in body) ||
-    typeof body.accessToken !== 'string'
-  ) {
-    throw new Error('Login response does not contain a valid access token');
-  }
+  const accessToken = getAccessToken(body);
 
-  return { accessToken: body.accessToken, credentials };
+  return { accessToken, credentials };
 }
