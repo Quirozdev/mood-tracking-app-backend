@@ -1,5 +1,6 @@
 import { registerAs } from '@nestjs/config';
 import type { AuthConfig } from '@/auth/types/auth-config.type';
+import { API_PREFIX } from '@/bootstrap/constants';
 
 export default registerAs('auth', (): AuthConfig => ({
   refreshTokenCookie: {
@@ -8,7 +9,7 @@ export default registerAs('auth', (): AuthConfig => ({
       httpOnly: true,
       secure: true,
       sameSite: 'none',
-      path: '/auth',
+      path: `${API_PREFIX}/auth`,
     },
   },
 }));

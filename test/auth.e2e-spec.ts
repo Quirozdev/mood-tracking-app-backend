@@ -72,7 +72,7 @@ describe('Auth (e2e)', () => {
       expect(refreshCookie).toMatch(/;\s*HttpOnly(?:;|$)/i);
       expect(refreshCookie).toMatch(/;\s*Secure(?:;|$)/i);
       expect(refreshCookie).toMatch(/;\s*SameSite=None(?:;|$)/i);
-      expect(refreshCookie).toMatch(/;\s*Path=\/auth(?:;|$)/i);
+      expect(refreshCookie).toMatch(/;\s*Path=\/api\/v1\/auth(?:;|$)/i);
     });
 
     it('should reject invalid email addresses', async () => {
@@ -222,7 +222,7 @@ describe('Auth (e2e)', () => {
       expect(clearedCookie).toMatch(/;\s*HttpOnly(?:;|$)/i);
       expect(clearedCookie).toMatch(/;\s*Secure(?:;|$)/i);
       expect(clearedCookie).toMatch(/;\s*SameSite=None(?:;|$)/i);
-      expect(clearedCookie).toMatch(/;\s*Path=\/auth(?:;|$)/i);
+      expect(clearedCookie).toMatch(/;\s*Path=\/api\/v1\/auth(?:;|$)/i);
     });
   });
 
