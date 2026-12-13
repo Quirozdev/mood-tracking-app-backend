@@ -1,98 +1,241 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Mood Tracking App - Backend
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A REST API for the [Mood Tracking App](https://www.frontendmentor.io/challenges/mood-tracking-app-E2XeKhDF0B), built with NestJS, TypeScript and PostgreSQL. The API provides user authentication and profile management, daily mood tracking, historical records, mood and sleep insights, and avatar uploads through S3-compatible object storage.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+**[Source Code](https://github.com/Quirozdev/mood-tracking-app-backend)** · **[Frontend Application](https://github.com/Quirozdev/mood-tracking-app-frontend)**
 
-## Description
+## Table of Contents
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+- [Getting Started](#getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Installation](#installation)
+  - [Environment Variables](#environment-variables)
+  - [Start Infrastructure](#start-infrastructure)
+  - [Database Setup](#database-setup)
+  - [Run the API](#run-the-api)
+- [Overview](#overview)
+  - [Features](#features)
+  - [API](#api)
+- [Architecture](#architecture)
+- [Built With](#built-with)
+- [Testing](#testing)
+- [Deployment](#deployment)
+- [Author](#author)
 
-## Project setup
+## Getting Started
 
-```bash
-$ npm install
-```
+### Prerequisites
 
-## Compile and run the project
+- [Node.js](https://nodejs.org/) 24 or later.
+- npm.
+- [Docker](https://www.docker.com/) with the Docker Compose plugin.
+- [AWS CLI](https://aws.amazon.com/cli/) (optional, for creating the local S3 bucket from the command line).
 
-```bash
-# development
-$ npm run start
+### Installation
 
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
-```
-
-## Run tests
+**1. Clone the repository**
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+git clone https://github.com/Quirozdev/mood-tracking-app-backend.git
+cd mood-tracking-app-backend
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+**2. Install dependencies**
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+npm ci
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+**3. Configure environment variables**
 
-## Resources
+Create a local environment file from the example:
 
-Check out a few resources that may come in handy when working with NestJS:
+```bash
+cp .env.example .env
+```
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+Update the values for your local environment. In particular, configure the database connection, frontend origin, JWT secrets and S3-compatible storage settings.
 
-## Support
+### Environment Variables
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+The application validates its environment variables during startup. The `.env.example` file documents the variables required by the application. The main settings include:
 
-## Stay in touch
+| Variable                                     | Description                                                                              |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `NODE_ENV`                                   | Application environment.                                                                 |
+| `PORT`                                       | Port used by the NestJS HTTP server.                                                     |
+| `BASE_URL`                                   | API base URL, including the `/api/v1` prefix.                                            |
+| `FRONTEND_BASE_URL`                          | Frontend origin allowed by CORS.                                                         |
+| `JWT_ACCESS_TOKEN_SECRET`                    | Secret used to sign access tokens.                                                       |
+| `JWT_ACCESS_TOKEN_EXPIRES_IN`                | Access-token lifetime, such as `30m`.                                                    |
+| `JWT_REFRESH_TOKEN_SECRET`                   | Secret used to sign refresh tokens. Use a different secret from the access-token secret. |
+| `JWT_REFRESH_TOKEN_EXPIRES_IN`               | Refresh-token lifetime, such as `30d`.                                                   |
+| `DB_HOST`, `DB_PORT`                         | PostgreSQL hostname and port.                                                            |
+| `DB_USER`, `DB_PASSWORD`, `DB_NAME`          | PostgreSQL credentials and database name.                                                |
+| `DB_SSL`                                     | Whether SSL is enabled for the database connection.                                      |
+| `AWS_REGION`                                 | AWS region configured for the S3 client.                                                 |
+| `AWS_ENDPOINT_URL`                           | S3 endpoint. Use the local Floci endpoint during development.                            |
+| `AWS_S3_BUCKET`                              | Bucket used to store avatar objects.                                                     |
+| `AWS_S3_FORCE_PATH_STYLE`                    | Enables path-style addressing for S3-compatible storage.                                 |
+| `AWS_S3_PRESIGNED_URL_EXPIRES_IN`            | Presigned URL lifetime in seconds.                                                       |
+| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | Credentials used by the S3 client. Use disposable local values with Floci.               |
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+Variables used to configure Floci, such as `FLOCI_HOST_PORT`, `FLOCI_BASE_URL` and `FLOCI_STORAGE_MODE`, are also documented in the example environment file and used by Docker Compose.
 
-## License
+### Start Infrastructure
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+The root `docker-compose.yml` starts PostgreSQL and Floci. Start the services and wait for them to become healthy:
+
+```bash
+docker compose up -d --wait
+```
+
+Check their status:
+
+```bash
+docker compose ps
+```
+
+The S3 bucket configured by `AWS_S3_BUCKET` must exist in Floci before avatar uploads can succeed. If it has not already been created, you can create it with the AWS CLI:
+
+```bash
+AWS_ACCESS_KEY_ID=test \
+AWS_SECRET_ACCESS_KEY=test \
+AWS_DEFAULT_REGION=us-east-1 \
+aws --endpoint-url "$AWS_ENDPOINT_URL" s3 mb "s3://$AWS_S3_BUCKET"
+```
+
+The command uses the endpoint and bucket configured in your environment. Adjust the temporary credentials if your local Floci configuration uses different values.
+
+### Database Setup
+
+Apply the pending TypeORM migrations before starting the API:
+
+```bash
+npm run migration:run
+```
+
+To generate a migration after changing an entity or the database model:
+
+```bash
+npm run migration:generate -- src/infrastructure/database/migrations/DescribeYourChange
+```
+
+To revert the most recently applied migration:
+
+```bash
+npm run migration:revert
+```
+
+### Run the API
+
+Start the application in watch mode:
+
+```bash
+npm run start:dev
+```
+
+With the default local configuration, the API is available at `http://localhost:3000/api/v1` and the interactive Swagger documentation is available at `http://localhost:3000/api/v1/docs`.
+
+## Overview
+
+The backend supports the Mood Tracking App frontend through a versioned REST API. It uses PostgreSQL to persist users and mood entries, JWTs for authentication, and S3-compatible object storage for profile avatars.
+
+### Features
+
+- User registration and profile management.
+- Authentication with signed access and refresh tokens.
+- Refresh-token delivery through an HTTP-only cookie.
+- Password hashing and verification with bcrypt.
+- Daily mood entries containing mood, feelings, journal reflections and sleep duration.
+- One mood entry per user per day, with updates to an existing entry for the same date.
+- Historical mood entries with optional date-range filtering.
+- Mood and sleep averages comparing the latest check-ins with the preceding check-ins.
+- Avatar uploads through S3-compatible object storage.
+- Liveness and database-readiness health checks.
+- Request validation and generated OpenAPI documentation.
+
+### API
+
+All application routes use the `/api/v1` prefix. The table below provides a high-level overview; request schemas, response models and interactive endpoint details are available in Swagger UI at `/api/v1/docs` when the API is running.
+
+| Resource       | Endpoints                                                                            | Description                                                           |
+| -------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------- |
+| Users          | `POST /users`, `PATCH /users/me`, `PUT /users/me/avatar`                             | Registration, profile updates and avatar uploads.                     |
+| Authentication | `POST /auth/login`, `GET /auth/me`, `POST /auth/refresh-tokens`, `POST /auth/logout` | Login, current-user profile, token refresh and logout.                |
+| Mood entries   | `PUT /moods/:day`, `GET /moods/:day`, `GET /moods/entries`                           | Create or update a daily entry, retrieve an entry, and query history. |
+| Mood insights  | `GET /moods/averages`                                                                | Compare mood and sleep averages across check-ins.                     |
+| Health         | `GET /health/live`, `GET /health/ready`                                              | Check application liveness and database readiness.                    |
+
+Most user and mood endpoints require an access token. The refresh endpoint uses the HTTP-only refresh-token cookie. The liveness and readiness endpoints are public.
+
+The averages endpoint accepts `lastCheckIns` from 1 to 30. It compares the latest N recorded check-ins with the preceding N recorded check-ins; these periods are based on entries, not consecutive calendar days.
+
+## Architecture
+
+The application follows a feature-oriented NestJS structure. Each feature owns its controllers, services, DTOs and related domain code, while cross-cutting configuration and external integrations are kept in dedicated areas.
+
+- **Auth** - login, logout, refresh-token handling, JWT strategy and authentication guards.
+- **Users** - registration, profile updates and avatar management.
+- **Mood** - mood-entry creation, retrieval, date filtering and averages.
+- **Health** - liveness and readiness checks.
+- **Password** - password hashing and comparison.
+- **Configuration** - environment loading, configuration factories and validation.
+- **Bootstrap** - shared HTTP application setup, including CORS, middleware, global pipes and the API prefix.
+- **Infrastructure** - database access, TypeORM migrations and S3-compatible storage integration.
+
+**Development Practices**
+
+- Feature-based NestJS module organization.
+- DTO-based request validation and response serialization.
+- Environment-specific configuration with validation.
+- Database schema changes managed through TypeORM migrations.
+- Separate unit and E2E test suites.
+- Real PostgreSQL and Floci services for E2E integration tests.
+- Automated linting and formatting with ESLint and Prettier.
+
+## Testing
+
+The project uses Vitest for unit tests and Jest with Supertest for E2E tests.
+
+### Unit Tests
+
+Run the unit tests once:
+
+```bash
+npm test
+```
+
+Run them in watch mode:
+
+```bash
+npm run test:watch
+```
+
+### End-to-End Tests
+
+E2E tests exercise the NestJS application through HTTP and use a dedicated PostgreSQL and Floci environment. Create the local test environment file from the committed example:
+
+```bash
+cp .env.test.example .env.test
+```
+
+Run the E2E suite:
+
+```bash
+npm run test:e2e
+```
+
+The E2E script starts the test infrastructure, applies the test database migrations, runs Jest, and stops the containers and removes their volumes when the script exits.
+
+### Code Quality
+
+```bash
+npm run lint
+npm run format:check
+npm run build
+```
+
+## Author
+
+- GitHub - [@Quirozdev](https://github.com/Quirozdev)
