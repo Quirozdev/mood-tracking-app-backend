@@ -1,23 +1,16 @@
-import { Test, TestingModule } from '@nestjs/testing';
+import { Test } from '@nestjs/testing';
 import { AppModule } from '@/app.module';
-import { ValidationPipe } from '@nestjs/common';
+import { configureApp } from '@/bootstrap/configure-app';
 
 export async function initializeTestingApp() {
-  const moduleFixture: TestingModule = await Test.createTestingModule({
+  const moduleFixture = await Test.createTestingModule({
     imports: [AppModule],
   }).compile();
 
   const app = moduleFixture.createNestApplication();
-  app.useGlobalPipes(
-    new ValidationPipe({
-      whitelist: true,
-      forbidNonWhitelisted: true,
-      transform: true,
-      transformOptions: {
-        enableImplicitConversion: true,
-      },
-    }),
-  );
+
+  configureApp(app);
+
   await app.init();
 
   return app;

@@ -1,13 +1,17 @@
 import { DataSource } from 'typeorm';
 
 export async function cleanDatabase(dataSource: DataSource) {
-  const tables = dataSource.entityMetadatas
-    .map(({ tableName }) => {
-      return `"${tableName}"`;
-    })
-    .join(', ');
+  const queryRunner = dataSource.createQueryRunner();
 
-  if (!tables) return;
+  try {
+    const tables = dataSource.entityMetadatas.filter(
+      ({ tableType }) => tableType !== 'view',
+    );
 
-  await dataSource.query(`TRUNCATE TABLE ${tables} RESTART IDENTITY CASCADE`);
+    for (const { tablePath } of tables) {
+      await queryRunner.clearTable(tablePath, { cascade: true });
+    }
+  } finally {
+    await queryRunner.release();
+  }
 }
