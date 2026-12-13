@@ -6,4 +6,5 @@ export const API_ROUTES = {
   authMe: `${API_PREFIX}/auth/me`,
   authRefreshTokens: `${API_PREFIX}/auth/refresh-tokens`,
   authLogout: `${API_PREFIX}/auth/logout`,
+  moods: `${API_PREFIX}/moods`,
 } as const;
