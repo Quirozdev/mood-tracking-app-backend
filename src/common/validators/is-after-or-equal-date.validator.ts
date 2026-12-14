@@ -10,7 +10,7 @@ export function IsAfterOrEqualDate(
 ) {
   return function (object: object, propertyName: string) {
     registerDecorator({
-      name: 'isAfterDate',
+      name: 'isAfterOrEqualDate',
       target: object.constructor,
       propertyName: propertyName,
       constraints: [property],
